@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Manager</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🔐 Password Manager</h1>
+            <p class="subtitle">Secure your passwords locally</p>
+        </header>
+
+        <!-- Master Password Setup (shown first time) -->
+        <div id="masterPasswordSetup" class="modal hidden">
+            <div class="modal-content">
+                <h2>Set Master Password</h2>
+                <p>Create a strong master password to protect your passwords</p>
+                <input type="password" id="masterPasswordInput" placeholder="Enter master password" class="input">
+                <input type="password" id="masterPasswordConfirm" placeholder="Confirm master password" class="input">
+                <button id="setMasterPasswordBtn" class="btn btn-primary">Set Master Password</button>
+            </div>
+        </div>
+
+        <!-- Master Password Login (shown after setup) -->
+        <div id="masterPasswordLogin" class="modal hidden">
+            <div class="modal-content">
+                <h2>Unlock Password Manager</h2>
+                <input type="password" id="loginPassword" placeholder="Enter master password" class="input">
+                <button id="unlockBtn" class="btn btn-primary">Unlock</button>
+            </div>
+        </div>
+
+        <!-- Main App (shown after login) -->
+        <main id="mainApp" class="main-app hidden">
+            <!-- Sidebar / Controls -->
+            <div class="controls">
+                <button id="addPasswordBtn" class="btn btn-primary">+ Add Password</button>
+                <input type="text" id="searchInput" placeholder="Search passwords..." class="input search-input">
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+
+            <!-- Add/Edit Password Modal -->
+            <div id="passwordModal" class="modal hidden">
+                <div class="modal-content">
+                    <h2 id="modalTitle">Add New Password</h2>
+                    <form id="passwordForm">
+                        <div class="form-group">
+                            <label for="siteName">Website/App Name *</label>
+                            <input type="text" id="siteName" placeholder="e.g., Gmail, GitHub" class="input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="username">Username/Email *</label>
+                            <input type="text" id="username" placeholder="Your username or email" class="input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password *</label>
+                            <div class="password-input-group">
+                                <input type="password" id="password" placeholder="Your password" class="input" required>
+                                <button type="button" id="togglePassword" class="btn-icon">👁️</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="notes">Notes</label>
+                            <textarea id="notes" placeholder="Add any notes..." class="input"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save Password</button>
+                            <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Password List -->
+            <div class="password-list-container">
+                <h2>Your Passwords</h2>
+                <div id="passwordList" class="password-list">
+                    <!-- Password cards will be generated here by JavaScript -->
+                </div>
+                <div id="emptyState" class="empty-state">
+                    <p>No passwords yet. Add one to get started!</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>⚠️ Remember: This app stores data in your browser. Keep your master password safe!</p>
+        </footer>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
